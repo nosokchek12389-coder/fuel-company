@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MVP Нефть</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
+  <header class="w-full py-6 px-8 flex justify-between items-center shadow-md">
+    <div class="text-2xl font-bold">MVP Нефть</div>
+    
+    <div class="flex items-center gap-4">
+      <nav class="space-x-6 hidden md:flex">
+        <a href="delivery.html" class="hover:text-blue-600" data-i18n="Leased Refineries">Доставка на арендованые НПЗ</a>
+        <a href="index.html" class="hover:text-blue-600" data-i18n="Leased Refineries">Главная</a>
+        <a href="main_page.html" class="hover:text-blue-600">Перейти на другой сайт</a>
+      </nav>
+  
+      <!-- Переключение языка -->
+      <button id="langToggle" class="bg-gray-200 dark:bg-gray-700 px-3 py-2 rounded text-sm hover:bg-gray-300 dark:hover:bg-gray-600">
+        🇷🇺 / 🇺🇸
+      </button>
+  
+      <!-- Переключение темы -->
+      <button id="themeToggle" class="bg-gray-200 dark:bg-gray-700 p-2 rounded hover:bg-gray-300 dark:hover:bg-gray-600">
+        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+        <i data-lucide="sun" class="w-5 h-5 hidden dark:inline"></i>
+      </button>
+    </div>
+  </header>
+  
+  <section class="w-full px-8 py-20 bg-white dark:bg-gray-950 border-y border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <!-- Текстовая часть -->
+      <div class="text-center md:text-left max-w-xl">
+        <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-4" data-i18n="Dashboard Headline">
+          Цифровая платформа для мониторинга НПЗ
+        </h1>
+        <p class="text-lg text-gray-700 dark:text-gray-300 mb-6" data-i18n="Dashboard Subtext">
+          Отслеживайте загрузку, отгрузки и заявки в реальном времени с помощью единой системы.
+        </p>
+        <button class="px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition" data-i18n="Start">
+          Начать
+        </button>
+      </div>
+  
+  <!-- Иконка/Изображение -->
+  <div class="w-full md:w-1/2 flex justify-center">
+    <!-- Светлая тема -->
+    <img src="https://cdn-icons-png.flaticon.com/512/2910/2910791.png" alt="Dashboard Icon"
+        class="w-48 h-48 md:w-64 md:h-64 block dark:hidden" />
+
+    <!-- Тёмная тема -->
+    <img src="https://cdn-icons-png.flaticon.com/512/2910/2910791.png" alt="Dashboard Icon White"
+        class="w-48 h-48 md:w-64 md:h-64 hidden dark:block brightness-0 invert" />
+  </div>
+
+  </section>
+  
+  
+
+  <!-- СЕКТОР 1: Выбор параметров -->
+<section class="w-full px-8 py-12 bg-white dark:bg-gray-800 dark:text-white">
+  <div class="max-w-7xl mx-auto flex flex-wrap gap-4 justify-between items-center">
+
+    <div class="flex flex-col">
+      <label class="text-sm font-semibold mb-1">Дата</label>
+      <input
+        id="calendar"
+        class="calendar-input border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-900 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+        type="text"
+      />
+    </div>
+
+    <!-- 2. Регион -->
+    <div class="flex flex-col">
+      <label class="text-sm font-semibold mb-1">Регион</label>
+      <select
+        class="border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-900 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        <option disabled selected>Выберите регион</option>
+        <option>Москва</option>
+        <option>Санкт-Петербург</option>
+        <option>Казань</option>
+        <option>УФА</option>
+        <option>Самара</option>
+        <option>Вся страна</option>
+      </select>
+    </div>
+
+    <!-- 3. НПЗ -->
+    <div class="flex flex-col">
+      <label class="text-sm font-semibold mb-1">НПЗ</label>
+      <select
+        class="border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-900 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        <option disabled selected>Выберите НПЗ</option>
+        <option>НПЗ 1</option>
+        <option>НПЗ 2</option>
+        <option>НПЗ 3</option>
+        <option>НПЗ 4</option>
+        <option>НПЗ 5</option>
+        <option>Все НПЗ</option>
+      </select>
+    </div>
+
+    <!-- 4. Вид Контроля -->
+    <div class="flex flex-col">
+      <label class="text-sm font-semibold mb-1">Вид Контроля</label>
+      <select
+        class="border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-900 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        <option disabled selected>Выберите вид контроля</option>
+        <option>Контроль отгрузки</option>
+        <option>Контроль загруженности</option>
+        <option>Контроль пустых НПЗ</option>
+        <option>Не важно</option>
+      </select>
+    </div>
+
+    <!-- 5. Вид Сырья -->
+    <div class="flex flex-col">
+      <label class="text-sm font-semibold mb-1">Сырьё</label>
+      <select
+        class="border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-900 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        <option disabled selected>Выберите сырьё</option>
+        <option>WTI</option>
+        <option>URALS</option>
+        <option>Отходы</option>
+        <option>Все материалы</option>
+      </select>
+    </div>
+
+  </div>
+</section>
+<!-- СЕКТОР 2: Профили сотрудников -->
+<section class="w-full px-8 py-16 bg-gray-50 dark:bg-gray-800">
+  <div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-6">
+    
+    <!-- Карточка сотрудника -->
+    <div class="flex flex-col items-center bg-white dark:bg-gray-900 shadow rounded-xl p-4 w-48 min-h-[260px]">
+      <img src="https://i.pravatar.cc/100?img=6" class="rounded-full mb-3" alt="avatar" />
+      <h3 class="text-lg font-semibold min-h-[48px]" data-i18n="Regional Director">Региональный директор</h3>
+      <div class="flex gap-3 mt-2">
+        <button title="Профиль"><i data-lucide="user" class="w-5 h-5"></i></button>
+        <button title="Позвонить"><i data-lucide="phone" class="w-5 h-5"></i></button>
+        <button title="Сообщение"><i data-lucide="mail" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center bg-white dark:bg-gray-900 shadow rounded-xl p-4 w-48 min-h-[260px]">
+      <img src="https://i.pravatar.cc/100?img=8" class="rounded-full mb-3" alt="avatar" />
+      <h3 class="text-lg font-semibold min-h-[48px]" data-i18n="Director Refinery 1">Директор НПЗ 1</h3>
+      <div class="flex gap-3 mt-2">
+        <button title="Профиль"><i data-lucide="user" class="w-5 h-5"></i></button>
+        <button title="Позвонить"><i data-lucide="phone" class="w-5 h-5"></i></button>
+        <button title="Сообщение"><i data-lucide="mail" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center bg-white dark:bg-gray-900 shadow rounded-xl p-4 w-48 min-h-[260px]">
+      <img src="https://i.pravatar.cc/100?img=2" class="rounded-full mb-3" alt="avatar" />
+      <h3 class="text-lg font-semibold min-h-[48px]" data-i18n="Director Refinery 2">Директор НПЗ 2</h3>
+      <div class="flex gap-3 mt-2">
+        <button title="Профиль"><i data-lucide="user" class="w-5 h-5"></i></button>
+        <button title="Позвонить"><i data-lucide="phone" class="w-5 h-5"></i></button>
+        <button title="Сообщение"><i data-lucide="mail" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center bg-white dark:bg-gray-900 shadow rounded-xl p-4 w-48 min-h-[260px]">
+      <img src="https://i.pravatar.cc/100?img=1" class="rounded-full mb-3" alt="avatar" />
+      <h3 class="text-lg font-semibold min-h-[48px]" data-i18n="Director Refinery 3">Директор НПЗ 3</h3>
+      <div class="flex gap-3 mt-2">
+        <button title="Профиль"><i data-lucide="user" class="w-5 h-5"></i></button>
+        <button title="Позвонить"><i data-lucide="phone" class="w-5 h-5"></i></button>
+        <button title="Сообщение"><i data-lucide="mail" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center bg-white dark:bg-gray-900 shadow rounded-xl p-4 w-48 min-h-[260px]">
+      <img src="https://i.pravatar.cc/100?img=4" class="rounded-full mb-3" alt="avatar" />
+      <h3 class="text-lg font-semibold min-h-[48px]" data-i18n="Refinery Dispatcher">Диспетчер НПЗ</h3>
+      <div class="flex gap-3 mt-2">
+        <button title="Профиль"><i data-lucide="user" class="w-5 h-5"></i></button>
+        <button title="Позвонить"><i data-lucide="phone" class="w-5 h-5"></i></button>
+        <button title="Сообщение"><i data-lucide="mail" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- СЕКТОР 3: Аналитика -->
+<section class="w-full px-8 py-16 bg-white dark:bg-gray-800 text-sm dark:text-white">
+  <div class="w-full flex flex-wrap justify-between gap-6 items-start">
+
+    <!-- 1. QR-КОД -->
+    <div class="flex flex-col items-center w-[16%] min-w-[140px]">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=MVP" alt="QR Code" class="mb-2" />
+      <p class="text-center font-semibold" data-i18n="Moscow QR">Москва, НПЗ1, Кол-во отгруженного сырья</p>
+    </div>
+
+    <!-- 2. Многоуровневая круговая диаграмма -->
+    <div class="flex flex-col items-center w-[16%] min-w-[140px]">
+      <svg width="140" height="140" viewBox="0 0 140 140" class="mb-2">
+        <circle cx="70" cy="70" r="50" stroke="#10b981" stroke-width="8" fill="none" stroke-dasharray="314 314" stroke-dashoffset="31.4" transform="rotate(-90 70 70)" />
+        <circle cx="70" cy="70" r="40" stroke="#3b82f6" stroke-width="8" fill="none" stroke-dasharray="251 251" stroke-dashoffset="50.2" transform="rotate(-90 70 70)" />
+        <circle cx="70" cy="70" r="30" stroke="#f97316" stroke-width="8" fill="none" stroke-dasharray="188 188" stroke-dashoffset="75.2" transform="rotate(-90 70 70)" />
+        <circle cx="70" cy="70" r="20" stroke="#e11d48" stroke-width="8" fill="none" stroke-dasharray="125 125" stroke-dashoffset="100" transform="rotate(-90 70 70)" />
+        <circle cx="70" cy="70" r="10" stroke="#6366f1" stroke-width="8" fill="none" stroke-dasharray="62.8 62.8" stroke-dashoffset="120" transform="rotate(-90 70 70)" />
+      </svg>
+      <p data-i18n="Refinery 1">НПЗ 1</p>
+      <p>35%</p>
+    </div>
+
+    <!-- 3. Список процентов -->
+    <div class="flex flex-col gap-2 w-[16%] min-w-[140px]">
+      <div class="flex items-center justify-between bg-blue-100 dark:bg-blue-900 px-2 py-1 rounded">
+        <span data-i18n="Unit 1">Цех 1 - WTI</span><span class="font-bold">10%</span>
+      </div>
+      <div class="flex items-center justify-between bg-orange-100 dark:bg-orange-900 px-2 py-1 rounded">
+        <span data-i18n="Unit 2">Цех 2 - WTI</span><span class="font-bold">40%</span>
+      </div>
+      <div class="flex items-center justify-between bg-red-100 dark:bg-red-900 px-2 py-1 rounded">
+        <span data-i18n="Unit 3">Цех 3 - URALS</span><span class="font-bold">60%</span>
+      </div>
+      <div class="flex items-center justify-between bg-yellow-100 dark:bg-yellow-900 px-2 py-1 rounded">
+        <span data-i18n="Unit 4">Цех 4 - URALS</span><span class="font-bold">80%</span>
+      </div>
+      <div class="flex items-center justify-between bg-green-100 dark:bg-green-900 px-2 py-1 rounded">
+        <span data-i18n="Unit 5">Цех 5 - отходы</span><span class="font-bold">90%</span>
+      </div>
+    </div>
+
+    <!-- 4. Столбчатая диаграмма -->
+    <div class="flex flex-col items-center w-[16%] min-w-[140px]">
+      <div class="flex gap-1 items-end h-24">
+        <div class="bg-blue-500 w-4 h-16"></div>
+        <div class="bg-red-500 w-4 h-20"></div>
+        <div class="bg-orange-400 w-4 h-24"></div>
+        <div class="bg-teal-500 w-4 h-20"></div>
+        <div class="bg-cyan-600 w-4 h-16"></div>
+      </div>
+      <p class="mt-2 font-medium" data-i18n="Cargo dynamics">Динамика движения груза</p>
+    </div>
+
+    <!-- 5. Карта хранилищ -->
+    <div class="flex flex-col items-center w-[16%] min-w-[140px]">
+      <img src="https://placehold.co/200x140?text=Карта+хранилищ" class="rounded shadow w-full h-auto" alt="Map" />
+      <p class="mt-2 font-medium" data-i18n="Storage map">Карта хранилищ</p>
+    </div>
+
+  </div>
+</section>
+<!-- СЕКТОР 4: Таблица данных с заголовком и кнопками -->
+<section class="w-full px-8 py-16 bg-gray-50 dark:bg-gray-800 text-black dark:text-white">
+  <div class="max-w-7xl mx-auto">
+    <!-- Заголовок и кнопки -->
+    <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+      <div>
+        <h2 class="text-xl font-bold" data-i18n="Отчёт: Москва">Отчёт: Москва</h2>
+        <p class="text-gray-600 dark:text-gray-300" data-i18n="Страница 1: НПЗ1, Количество отгруженного сырого товара на 09.01.2025">
+          Страница 1: НПЗ1, Количество отгруженного сырого товара на 09.01.2025
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <button class="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+          <i data-lucide="download" class="w-5 h-5"></i>
+          <span data-i18n="Скачать таблицу">Скачать таблицу</span>
+        </button>
+        <button class="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+          <i data-lucide="send" class="w-5 h-5"></i>
+          <span data-i18n="Отправить по сети">Отправить по сети</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Таблица -->
+    <div class="overflow-auto">
+      <table class="min-w-full border border-gray-300 text-sm text-left">
+        <thead class="bg-blue-100 text-gray-800 font-semibold dark:bg-blue-900 dark:text-white">
+          <tr>
+            <th class="px-4 py-2 border">Регион</th>
+            <th class="px-4 py-2 border">Название НПЗ</th>
+            <th class="px-4 py-2 border">Номер НПЗ</th>
+            <th class="px-4 py-2 border">Начальник НПЗ</th>
+            <th class="px-4 py-2 border">Начальник Цеха</th>
+            <th class="px-4 py-2 border">Диспетчер (на дату)</th>
+            <th class="px-4 py-2 border">Вид сырья</th>
+            <th class="px-4 py-2 border">Отгружено</th>
+            <th class="px-4 py-2 border">Готово к отгрузке</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white text-gray-700">
+          <tr>
+            <td class="px-4 py-2 border">Москва</td>
+            <td class="px-4 py-2 border">Западный НПЗ</td>
+            <td class="px-4 py-2 border">НПЗ-01</td>
+            <td class="px-4 py-2 border">Иванов И.И.</td>
+            <td class="px-4 py-2 border">Петров С.А.</td>
+            <td class="px-4 py-2 border">Сидоров В.В.</td>
+            <td class="px-4 py-2 border">URALS</td>
+            <td class="px-4 py-2 border">1200 т</td>
+            <td class="px-4 py-2 border">300 т</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2 border">Казань</td>
+            <td class="px-4 py-2 border">ВостокНефть</td>
+            <td class="px-4 py-2 border">НПЗ-12</td>
+            <td class="px-4 py-2 border">Ахметов Р.Р.</td>
+            <td class="px-4 py-2 border">Смирнова Л.К.</td>
+            <td class="px-4 py-2 border">Горин М.А.</td>
+            <td class="px-4 py-2 border">WTI</td>
+            <td class="px-4 py-2 border">950 т</td>
+            <td class="px-4 py-2 border">150 т</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2 border">Уфа</td>
+            <td class="px-4 py-2 border">БашНефть</td>
+            <td class="px-4 py-2 border">НПЗ-23</td>
+            <td class="px-4 py-2 border">Галеев И.Г.</td>
+            <td class="px-4 py-2 border">Сергеев А.А.</td>
+            <td class="px-4 py-2 border">Лебедев И.И.</td>
+            <td class="px-4 py-2 border">Отходы</td>
+            <td class="px-4 py-2 border">740 т</td>
+            <td class="px-4 py-2 border">80 т</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2 border">Самара</td>
+            <td class="px-4 py-2 border">СамараНефть</td>
+            <td class="px-4 py-2 border">НПЗ-34</td>
+            <td class="px-4 py-2 border">Куликов В.Н.</td>
+            <td class="px-4 py-2 border">Новикова Е.В.</td>
+            <td class="px-4 py-2 border">Семенов Т.В.</td>
+            <td class="px-4 py-2 border">URALS</td>
+            <td class="px-4 py-2 border">1130 т</td>
+            <td class="px-4 py-2 border">210 т</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2 border">Санкт-Петербург</td>
+            <td class="px-4 py-2 border">СеверНефть</td>
+            <td class="px-4 py-2 border">НПЗ-45</td>
+            <td class="px-4 py-2 border">Литвинов Ю.В.</td>
+            <td class="px-4 py-2 border">Фролов А.С.</td>
+            <td class="px-4 py-2 border">Романова М.А.</td>
+            <td class="px-4 py-2 border">WTI</td>
+            <td class="px-4 py-2 border">1020 т</td>
+            <td class="px-4 py-2 border">90 т</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- КРУГИ И СТОЛБИКИ -->
+    <div class="flex flex-wrap justify-between items-start gap-6 mt-12">
+      <!-- Круговые диаграммы -->
+      <div class="flex gap-6 flex-wrap">
+        <div class="flex flex-col items-center">
+          <svg width="100" height="100" viewBox="0 0 36 36" class="mb-2">
+            <circle cx="18" cy="18" r="16" stroke="#ccc" stroke-width="4" fill="none" />
+            <circle cx="18" cy="18" r="16" stroke="#2563eb" stroke-width="4" fill="none" stroke-dasharray="65,100" stroke-linecap="round" transform="rotate(-90 18 18)" />
+            <text x="18" y="21" text-anchor="middle" fill="#2563eb" font-size="10">65%</text>
+          </svg>
+          <p class="text-blue-600 text-sm font-medium" data-i18n="Полностью загружено">Полностью загружено</p>
+          <ul class="text-xs text-center mt-1">
+            <li>НПЗ1</li><li>НПЗ2</li><li>НПЗ3</li><li>НПЗ4</li>
+          </ul>
+        </div>
+        <div class="flex flex-col items-center">
+          <svg width="100" height="100" viewBox="0 0 36 36" class="mb-2">
+            <circle cx="18" cy="18" r="16" stroke="#ccc" stroke-width="4" fill="none" />
+            <circle cx="18" cy="18" r="16" stroke="#f59e0b" stroke-width="4" fill="none" stroke-dasharray="40,100" stroke-linecap="round" transform="rotate(-90 18 18)" />
+            <text x="18" y="21" text-anchor="middle" fill="#f59e0b" font-size="10">40%</text>
+          </svg>
+          <p class="text-yellow-600 text-sm font-medium" data-i18n="Частично загружены">Частично загружены</p>
+          <ul class="text-xs text-center mt-1">
+            <li>НПЗ5</li><li>НПЗ6</li><li>НПЗ7</li><li>НПЗ8</li>
+          </ul>
+        </div>
+        <div class="flex flex-col items-center">
+          <svg width="100" height="100" viewBox="0 0 36 36" class="mb-2">
+            <circle cx="18" cy="18" r="16" stroke="#ccc" stroke-width="4" fill="none" />
+            <circle cx="18" cy="18" r="16" stroke="#dc2626" stroke-width="4" fill="none" stroke-dasharray="25,100" stroke-linecap="round" transform="rotate(-90 18 18)" />
+            <text x="18" y="21" text-anchor="middle" fill="#dc2626" font-size="10">25%</text>
+          </svg>
+          <p class="text-red-600 text-sm font-medium" data-i18n="Можно отгружать">Можно отгружать</p>
+          <ul class="text-xs text-center mt-1">
+            <li>НПЗ6 - Цех1</li><li>НПЗ6 - Цех2</li><li>НПЗ7 - Цех3</li><li>НПЗ7 - Цех4</li>
+          </ul>
+        </div>
+        <div class="flex flex-col items-center">
+          <svg width="100" height="100" viewBox="0 0 36 36" class="mb-2">
+            <circle cx="18" cy="18" r="16" stroke="#ccc" stroke-width="4" fill="none" />
+            <circle cx="18" cy="18" r="16" stroke="#1e3a8a" stroke-width="4" fill="none" stroke-dasharray="60,100" stroke-linecap="round" transform="rotate(-90 18 18)" />
+            <text x="18" y="21" text-anchor="middle" fill="#1e3a8a" font-size="10">60%</text>
+          </svg>
+          <p class="text-blue-900 text-sm font-medium" data-i18n="Освободится на дату">Освободится на дату</p>
+          <ul class="text-xs text-center mt-1">
+            <li>НПЗ9</li><li>НПЗ10</li><li>НПЗ11</li>
+          </ul>
+        </div>
+        <div class="flex flex-col items-center">
+          <svg width="100" height="100" viewBox="0 0 36 36" class="mb-2">
+            <circle cx="18" cy="18" r="16" stroke="#ccc" stroke-width="4" fill="none" />
+            <circle cx="18" cy="18" r="16" stroke="#06b6d4" stroke-width="4" fill="none" stroke-dasharray="80,100" stroke-linecap="round" transform="rotate(-90 18 18)" />
+            <text x="18" y="21" text-anchor="middle" fill="#06b6d4" font-size="10">80%</text>
+          </svg>
+          <p class="text-cyan-600 text-sm font-medium" data-i18n="Ожидает отгрузки">Ожидает отгрузки</p>
+          <ul class="text-xs text-center mt-1">
+            <li>НПЗ1</li><li>НПЗ2</li><li>НПЗ3</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Столбики -->
+      <div class="flex gap-6 mt-8">
+        <div class="flex flex-col items-center">
+          <div class="w-6 h-32 bg-blue-600 rounded-t overflow-hidden relative">
+            <div class="absolute bottom-0 w-full h-2 bg-white opacity-40"></div>
+          </div>
+          <p class="mt-1 text-sm" data-i18n="Москва">Москва</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-6 h-32 bg-yellow-500 rounded-t relative">
+            <div class="absolute bottom-0 w-full h-3 bg-white opacity-40"></div>
+          </div>
+          <p class="mt-1 text-sm text-yellow-700" data-i18n="Самара">Самара</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-6 h-32 bg-red-500 rounded-t relative">
+            <div class="absolute bottom-0 w-full h-4 bg-white opacity-40"></div>
+          </div>
+          <p class="mt-1 text-sm text-red-600" data-i18n="Казань">Казань</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-6 h-32 bg-slate-700 rounded-t relative">
+            <div class="absolute bottom-0 w-full h-5 bg-white opacity-40"></div>
+          </div>
+          <p class="mt-1 text-sm text-slate-700" data-i18n="Оренбург">Оренбург</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-6 h-32 bg-cyan-600 rounded-t relative">
+            <div class="absolute bottom-0 w-full h-6 bg-white opacity-40"></div>
+          </div>
+          <p class="mt-1 text-sm text-cyan-600" data-i18n="Красноярск">Красноярск</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+<!-- СЕКТОР 5: Заявки и чат -->
+<section class="w-full px-8 py-16 bg-white dark:bg-gray-800 text-black dark:text-white">
+  <div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-6">
+
+    <!-- Карточки заявок -->
+    <div class="flex gap-6 flex-wrap">
+      <!-- Заявка 1 -->
+      <div class="flex flex-col items-center w-40">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="w-24 h-24 mb-2" alt="Request" />
+        <p class="text-sm text-center" data-i18n="Submit shipping request">Заполнить заявку на отправку</p>
+      </div>
+
+      <!-- Заявка 2 -->
+      <div class="flex flex-col items-center w-40">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="w-24 h-24 mb-2" alt="Request" />
+        <p class="text-sm text-center" data-i18n="Submit receiving request">Заполнить заявку на приём материалов</p>
+      </div>
+
+      <!-- Заявка 3 -->
+      <div class="flex flex-col items-center w-40">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="w-24 h-24 mb-2" alt="Request" />
+        <p class="text-sm text-center" data-i18n="Submit cargo documents">Заполнить нормативные документы по грузу</p>
+      </div>
+    </div>
+
+    <!-- Чат техподдержки -->
+    <div class="w-full md:w-[350px] bg-gray-100 dark:bg-gray-700 rounded-xl shadow p-4 flex flex-col justify-between">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-semibold text-base" data-i18n="Support Chatbot">Чат-бот технической поддержки</h3>
+        <button class="text-gray-400 hover:text-gray-600 dark:text-gray-300">
+          <i data-lucide="more-vertical" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-white dark:bg-gray-800 rounded p-3 shadow-inner text-sm h-32 overflow-y-auto mb-3">
+        <p><strong>Jim Bunning</strong>: Thanks for the fast work.</p>
+        <p><strong>Bot</strong>: You're welcome! 😊</p>
+        <p><strong>Jim Bunning</strong>: You’ve mentioned that files are here. But what was holding data for the old one?</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <input
+          type="text"
+          class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-black dark:text-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+          placeholder="Введите сообщение..."
+        />
+        <button class="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+  <footer class="w-full py-8 px-8 bg-gray-900 text-white text-center">
+    <p>&copy; 2025 MVP Нефть. Все права защищены.</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/en.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/lang.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

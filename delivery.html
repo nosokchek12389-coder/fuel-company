@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MVP Нефть</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<!-- Модальное окно (скрыто по умолчанию) -->
+<div id="pdfModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full p-6 mx-4">
+      <h3 class="text-xl font-bold mb-4" id="modalTitle">Пользовательское соглашение</h3>
+      <div class="prose dark:prose-invert max-h-[60vh] overflow-y-auto mb-6">
+        <p>Текст пользовательского соглашения. Здесь должны быть условия использования документа...</p>
+      </div>
+      <div class="flex flex-wrap gap-3 justify-between">
+        <button id="acceptBtn" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700" data-i18n="Accept">Принять</button>
+        <button id="cancelBtn" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700" data-i18n="Decline">Отклонить</button>
+        <div class="relative">
+          <button id="sendDropdownBtn" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 flex items-center gap-2" data-i18n="Send">Отправить
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </button>
+          <div id="sendDropdown" class="absolute right-0 mt-1 w-48 bg-white dark:bg-gray-700 rounded shadow-lg hidden z-10">
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600" data-i18n="Action">Действие</a>
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600" data-i18n="Another Action">Другое действие</a>
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600" data-i18n="Something Else">Что-то ещё</a>
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600" data-i18n="Separated link">Отдельная ссылка</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
+  <header class="w-full py-6 px-8 flex justify-between items-center shadow-md">
+    <div class="text-2xl font-bold">MVP Нефть</div>
+    
+    <div class="flex items-center gap-4">
+      <nav class="space-x-6 hidden md:flex">
+        <a href="delivery.html" class="hover:text-blue-600" data-i18n="Leased Refineries">Доставка на арендованые НПЗ</a>
+        <a href="index.html" class="hover:text-blue-600" data-i18n="Leased Refineries">Главная</a>
+        <a href="main_page.html" class="hover:text-blue-600">Перейти на другой сайт</a>
+      </nav>
+  
+      <!-- Переключение языка -->
+      <button id="langToggle" class="bg-gray-200 dark:bg-gray-700 px-3 py-2 rounded text-sm hover:bg-gray-300 dark:hover:bg-gray-600">
+        🇷🇺 / 🇺🇸
+      </button>
+  
+      <!-- Переключение темы -->
+      <button id="themeToggle" class="bg-gray-200 dark:bg-gray-700 p-2 rounded hover:bg-gray-300 dark:hover:bg-gray-600">
+        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+        <i data-lucide="sun" class="w-5 h-5 hidden dark:inline"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- СЕКТОР 1: Штрих-код партии -->
+<section class="w-full px-8 py-16 bg-white dark:bg-gray-800">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6" data-i18n="Batch Barcode">Штрих-код партии</h2>
+      
+      <div class="flex items-center gap-4">
+        <!-- Кнопка сканирования (камера) -->
+        <button class="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg hover:bg-blue-200 dark:hover:bg-blue-800 transition">
+          <i data-lucide="camera" class="w-6 h-6 text-blue-600 dark:text-blue-400"></i>
+        </button>
+        
+        <!-- Поле для ввода штрих-кода -->
+        <div class="flex-1 relative">
+          <input 
+            type="text" 
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Введите или сканируйте штрих-код"
+            data-i18n-placeholder="Enter or scan barcode"
+          >
+          <!-- Иконка микрофона -->
+          <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-500">
+            <i data-lucide="mic" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Подсказка -->
+      <p class="mt-3 text-gray-500 dark:text-gray-400 text-sm" data-i18n="Barcode info hint">
+        Введите или отсканируйте код, чтобы проверить статус вашей доставки.
+      </p>
+    </div>
+  </section>
+
+  <!-- СЕКТОР 2: Карусель PDF-документов -->
+<section class="w-full px-8 py-12 bg-gray-50 dark:bg-gray-700">
+    <div class="max-w-3xl mx-auto">
+      <!-- Переключатель -->
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-semibold" data-i18n="Quality Check Required">Необходима проверка контроля качества груза</h3>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="toggleDocs" class="sr-only peer" checked>
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-500 peer-checked:bg-blue-600"></div>
+        </label>
+      </div>
+  
+      <!-- Карусель (видна только при активированном переключателе) -->
+      <div id="pdfCarousel" class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <!-- PDF-документы (заглушки) -->
+        <div class="pdf-card bg-white dark:bg-gray-800 p-4 rounded-lg shadow cursor-pointer hover:shadow-md transition" data-pdf-id="1">
+          <div class="bg-red-100 dark:bg-red-900/20 p-3 rounded-lg mb-2 flex justify-center">
+            <i data-lucide="file-text" class="w-8 h-8 text-red-500"></i>
+          </div>
+          <p class="text-center font-medium" data-i18n="Quality Stage 1">1 этап контроля качества</p>
+        </div>
+        
+        <div class="pdf-card bg-white dark:bg-gray-800 p-4 rounded-lg shadow cursor-pointer hover:shadow-md transition" data-pdf-id="2">
+          <div class="bg-blue-100 dark:bg-blue-900/20 p-3 rounded-lg mb-2 flex justify-center">
+            <i data-lucide="file-text" class="w-8 h-8 text-blue-500"></i>
+          </div>
+          <p class="text-center font-medium" data-i18n="Quality Stage 2">2 этап контроля качества</p>
+        </div>
+        
+        <div class="pdf-card bg-white dark:bg-gray-800 p-4 rounded-lg shadow cursor-pointer hover:shadow-md transition" data-pdf-id="3">
+          <div class="bg-green-100 dark:bg-green-900/20 p-3 rounded-lg mb-2 flex justify-center">
+            <i data-lucide="file-text" class="w-8 h-8 text-green-500"></i>
+          </div>
+          <p class="text-center font-medium" data-i18n="Quality Stage 3">3 этап контроля качества</p>
+        </div>
+        <div class="pdf-card bg-white dark:bg-gray-800 p-4 rounded-lg shadow cursor-pointer hover:shadow-md transition" data-pdf-id="3">
+            <div class="bg-green-100 dark:bg-green-900/20 p-3 rounded-lg mb-2 flex justify-center">
+              <i data-lucide="file-text" class="w-8 h-8 text-green-500"></i>
+            </div>  
+            <p class="text-center font-medium" data-i18n="Quality Stage 3">4 этап контроля качества</p>
+          </div>
+          <div class="pdf-card bg-white dark:bg-gray-800 p-4 rounded-lg shadow cursor-pointer hover:shadow-md transition" data-pdf-id="3">
+            <div class="bg-green-100 dark:bg-green-900/20 p-3 rounded-lg mb-2 flex justify-center">
+              <i data-lucide="file-text" class="w-8 h-8 text-green-500"></i>
+            </div>
+            <p class="text-center font-medium" data-i18n="Quality Stage 3">5 этап контроля качества</p>
+          </div>
+      </div>
+      
+    </div>
+  </section>
+<!-- СЕКТОР 3: Дропдаун и QR-код -->
+<section class="w-full px-8 py-12 bg-white dark:bg-gray-800 dark:text-white">
+    <div class="max-w-7xl mx-auto flex flex-wrap gap-4 justify-between items-center">
+        <!-- Переключатель для сектора 3 -->
+        <div class="flex items-center justify-between mb-6 w-full">
+            <h3 class="text-xl font-semibold" data-i18n="Storage Options">Опции хранения</h3>
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="toggleStorage" class="sr-only peer" checked>
+                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-500 peer-checked:bg-blue-600"></div>
+            </label>
+        </div>
+
+        <!-- Контент, который будет скрываться/показываться -->
+        <div id="storageContent" class="w-full">
+            <div class="flex flex-col">
+                <select
+                    class="border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-900 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    data-i18n="Select Region"
+                >
+                    <option disabled selected data-i18n="Select Area">Выберите область</option>
+                    <option data-i18n="Moscow">Москва</option>
+                    <option data-i18n="Samara Region">Самарская область</option>
+                    <option data-i18n="Orenburg Region">Оренбургская область</option>
+                    <option data-i18n="Sakhalin">Сахалин</option>
+                    <option data-i18n="Khabarovsk Krai">Хабаровский край</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col">
+                <select
+                    class="border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-900 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    data-i18n="Select District"
+                >
+                    <option disabled selected data-i18n="Select District">Выберите район</option>
+                    <option data-i18n="Khimki">Химки</option>
+                    <option data-i18n="Khimki 2">Химки-2</option>
+                    <option data-i18n="Podolsk">Подольск</option>
+                    <option data-i18n="Kurchatov">Курчатов</option>
+                </select>
+            </div>
+            <div class="flex flex-col">
+                <select
+                    class="border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-900 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    data-i18n="Select Refinery"
+                >
+                    <option disabled selected data-i18n="Select Refinery">Выберите НПЗ</option>
+                    <option data-i18n="Refinery 1">НПЗ 1</option>
+                    <option data-i18n="Refinery 2">НПЗ 2</option>
+                    <option data-i18n="Refinery 3">НПЗ 3</option>
+                    <option data-i18n="Refinery 4">НПЗ 4</option>
+                    <option data-i18n="Refinery 5">НПЗ 5</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col">
+                <select
+                    class="border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-900 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    data-i18n="Select Shop"
+                >
+                    <option disabled selected data-i18n="Select Shop">Выберите цех</option>
+                    <option data-i18n="Shop 1">Цех 1</option>
+                    <option data-i18n="Shop 2">Цех 2</option>
+                    <option data-i18n="Shop 3">Цех 3</option>
+                    <option data-i18n="Shop 4">Цех 4</option>
+                    <option data-i18n="Shop 5"> Цех 5</option>
+                </select>
+            </div>
+
+            <!-- QR-код (заглушка) -->
+            <div class="flex flex-col items-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <div class="mb-3 text-sm font-medium" data-i18n="Storage QR Code">QR-код хранилища</div>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Storage_Placeholder" alt="QR Code" class="w-32 h-32">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+  <script>
+    // Инициализация иконок (убедитесь, что lucide подключен)
+    lucide.createIcons();
+  </script>
+
+
+
+
+  <footer class="w-full py-8 px-8 bg-gray-900 text-white text-center">
+    <p>&copy; 2025 MVP Нефть. Все права защищены.</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/docs.js"></script>
+  <script src="js/lang.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+  
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Переключатель видимости секции
+            const toggleStorage = document.getElementById('toggleStorage');
+            const storageContent = document.getElementById('storageContent');
+        
+            toggleStorage.addEventListener('change', (e) => {
+                storageContent.style.display = e.target.checked ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

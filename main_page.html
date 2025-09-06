@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Умная логистика и AI-решения</title>
+  <link rel="stylesheet" href="css/style_second.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">SmartLogi.AI</div>
+    <nav class="navbar">
+      <ul class="nav-list">
+        <li><a href="index.html">Перейте на другой сайт</a></li>
+        <li><a href="#intro">Главная</a></li>
+        <li><a href="#features">Возможности</a></li>
+        <li><a href="#charts">Графики</a></li>
+        <li><a href="#cases">Кейсы</a></li>
+        <li><a href="#contact">Контакты</a></li>
+        <li><button id="theme-toggle">🌗</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="intro" class="section hero">
+        <video autoplay muted loop playsinline class="hero-video-bg">
+            <source src="back_video.mp4" type="video/mp4" />
+            
+        </video>
+        
+
+      <h1>Умная логистика, управление и аналитика с ИИ</h1>
+      <p>Оптимизация процессов, маршрутов, складов и контрактов с помощью интеллектуальных алгоритмов.</p>
+      <div class="hero-buttons">
+        <a href="#features" class="btn">Узнать больше</a>
+        <a href="#" class="btn btn-open-modal">Оставить заявку</a>
+      </div>
+      
+    </section>
+
+    <section id="features" class="section">
+        <h2>Что мы предлагаем</h2>
+        <div class="grid features-grid">
+      
+          <div class="feature-card">
+            <i data-lucide="warehouse" class="icon"></i>
+            <h3>Контроль загрузки</h3>
+            <p>Автоматический мониторинг хранилищ и складов в реальном времени.</p>
+          </div>
+      
+          <div class="feature-card">
+            <i data-lucide="truck" class="icon"></i>
+            <h3>Умная логистика</h3>
+            <p>ИИ-алгоритмы оптимизируют маршруты и минимизируют издержки на доставку.</p>
+          </div>
+      
+          <div class="feature-card">
+            <i data-lucide="file-text" class="icon"></i>
+            <h3>Смарт-контракты</h3>
+            <p>Быстрое и безопасное заключение сделок без бумажной волокиты.</p>
+          </div>
+      
+          <div class="feature-card">
+            <i data-lucide="line-chart" class="icon"></i>
+            <h3>Финансовое моделирование</h3>
+            <p>Прогнозирование прибыли, расходов и инвестиций на основе данных.</p>
+          </div>
+      
+          <div class="feature-card">
+            <i data-lucide="target" class="icon"></i>
+            <h3>AI-маркетинг</h3>
+            <p>Поиск и сегментация клиентов, автоматизированные предложения и рост ROI.</p>
+          </div>
+      
+          <div class="feature-card">
+            <i data-lucide="check-circle" class="icon"></i>
+            <h3>Качественные кейсы</h3>
+            <p>Проверенные внедрения и измеримые результаты от реальных компаний.</p>
+          </div>
+      
+        </div>
+      </section>
+      
+    <section id="how-it-works" class="section fade-on-scroll">
+        <h2>Как работает SmartLogi.AI</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">1</span>
+            <h3>Сбор данных</h3>
+            <p>Интеграция с вашими складами, ТСД, ERP и логистическими платформами. Система начинает собирать и анализировать информацию в реальном времени.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">2</span>
+            <h3>Анализ с помощью ИИ</h3>
+            <p>Модели машинного обучения оценивают загруженность, маршруты, показатели качества и предлагают оптимизации.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">3</span>
+            <h3>Автоматизация</h3>
+            <p>Система самостоятельно принимает решения — перенаправляет грузы, изменяет маршруты, готовит контракты.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">4</span>
+            <h3>Результат</h3>
+            <p>Вы получаете рост прибыли, снижение издержек и высокую прозрачность всех процессов.</p>
+          </div>
+        </div>
+      </section>
+      
+    <section id="control" class="section">
+        <h2>Контроль загрузки хранилищ</h2>
+        <p>
+          Система умного контроля загрузки хранилищ позволяет отслеживать
+          и управлять емкостями в режиме реального времени.
+          Алгоритмы на основе ИИ анализируют текущие уровни заполнения,
+          предсказывают нехватку или перегруз и автоматически рекомендуют перераспределение.
+        </p>
+        <p>
+          Это особенно важно для крупных объектов — нефтебаз, складов и логистических центров,
+          где цена ошибки в планировании может достигать миллионов. Благодаря автоматизированному мониторингу,
+          вы получаете не только актуальные данные, но и прогноз на дни вперёд.
+        </p>
+        <div class="chart-block">
+          <h3>Загрузка по складам</h3>
+          <canvas id="storageChartDetailed"></canvas>
+        </div>
+      </section>
+      <section id="smart-logistics" class="section">
+        <h2>Умная логистика и оптимизация маршрутов</h2>
+        <p>
+          Используя ИИ и большие данные, система анализирует сотни факторов:
+          пробки, погоду, доступность транспорта, расписания загрузки и разгрузки —
+          чтобы предложить самый быстрый, дешёвый и надёжный маршрут.
+        </p>
+        <p>
+          Это не просто GPS-навигация. Это адаптивная логика,
+          которая перераспределяет грузы в случае форс-мажора,
+          оптимизирует загрузку транспорта и повышает оборачиваемость.
+        </p>
+        <div class="chart-block">
+          <h3>Сравнение до и после внедрения AI</h3>
+          <canvas id="logisticsCompareChart"></canvas>
+        </div>
+      </section>
+      <section id="smart-contracts" class="section">
+        <h2>Смарт-контракты и автоматизация сделок</h2>
+        <p>
+          Забудьте о бумажной волоките и неделях ожидания.
+          Смарт-контракты позволяют заключать сделки за минуты.
+          Алгоритм проверяет условия, активирует оплату и формирует юридически значимый документ —
+          всё без вмешательства человека.
+        </p>
+        <p>
+          Интеграция с блокчейн-системами обеспечивает прозрачность,
+          а машинное обучение — динамическое ценообразование и подбор оптимальных партнёров.
+          Автоматизация юридических и коммерческих операций — будущее, которое уже здесь.
+        </p>
+        <div class="chart-block">
+          <h3>Скорость заключения контрактов</h3>
+          <canvas id="contractsSpeedChart"></canvas>
+        </div>
+      </section>
+      
+      
+    <section id="charts" class="section">
+        <h2>Аналитика и показатели</h2>
+        <div class="charts-container">
+          <div class="chart-block">
+            <h3>Загрузка хранилищ</h3>
+            <canvas id="storageChart"></canvas>
+          </div>
+          <div class="chart-block">
+            <h3>Своевременная доставка</h3>
+            <canvas id="deliveryChart"></canvas>
+          </div>
+          <div class="chart-block">
+            <h3>Экономия на логистике</h3>
+            <canvas id="savingsChart"></canvas>
+          </div>
+          <div class="chart-block">
+            <h3>Рост прибыли</h3>
+            <canvas id="profitChart"></canvas>
+          </div>
+          <div class="chart-block">
+            <h3>Маркетинг ROI</h3>
+            <canvas id="roiChart"></canvas>
+          </div>
+        </div>
+      </section>
+  
+      <section id="cases" class="section">
+        <h2>Кейсы внедрения</h2>
+        <div class="case-grid">
+          <div class="case-card">
+            <h3>Автозавод</h3>
+            <p>Сократил простои на 28% за счёт AI-контроля поставок.</p>
+          </div>
+          <div class="case-card">
+            <h3>Ритейл-сеть</h3>
+            <p>Повысила точность прогнозов спроса с 70% до 92%.</p>
+          </div>
+          <div class="case-card">
+            <h3>НПЗ</h3>
+            <p>Увеличил переработку на 20% за счёт AI-маршрутов для топлива.</p>
+          </div>
+        </div>
+      </section>
+      <section id="reviews" class="section fade-on-scroll">
+        <h2>Отзывы клиентов</h2>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <p>«После внедрения SmartLogi.AI мы сократили расходы на логистику на 17%. Интерфейс понятный, а аналитика — мощная. Поддержка на высоте!»</p>
+            <div class="review-author">
+              <span>Алексей Морозов</span>
+              <small>Логист, АгроТранс</small>
+            </div>
+          </div>
+          <div class="review-card">
+            <p>«Мы наконец-то смогли уйти от ручного планирования маршрутов. ИИ-платформа сама подбирает оптимальные сценарии. Это экономит нам десятки часов каждую неделю.»</p>
+            <div class="review-author">
+              <span>Екатерина Лапина</span>
+              <small>Директор по логистике, СкладСеть</small>
+            </div>
+          </div>
+          <div class="review-card">
+            <p>«Не думали, что ИИ поможет настолько точно предсказывать объёмы и управлять контрактами. Впечатляет!»</p>
+            <div class="review-author">
+              <span>Михаил Веретенников</span>
+              <small>Финансовый директор, ТрейдГрупп</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="stats" class="section fade-on-scroll">
+        <h2>Цифры, которые говорят сами за себя</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="counter" data-target="24">0</span>
+            <p>Рост ROI после внедрения</p>
+          </div>
+          <div class="stat-card">
+            <span class="counter" data-target="1200">0</span>
+            <p>Оптимизированных маршрутов</p>
+          </div>
+          <div class="stat-card">
+            <span class="counter" data-target="98">0</span>
+            <p>Точность прогнозов спроса</p>
+          </div>
+          <div class="stat-card">
+            <span class="counter" data-target="350">0</span>
+            <p>Компаний доверяют нам</p>
+          </div>
+        </div>
+      </section>
+      
+      
+  
+      <section id="contact" class="section contact">
+        <h2>Связаться с нами</h2>
+        <form class="contact-form">
+          <input type="text" placeholder="Ваше имя" required />
+          <input type="email" placeholder="Email" required />
+          <textarea placeholder="Ваше сообщение" rows="5" required></textarea>
+          <button type="submit" class="btn">Отправить</button>
+        </form>
+      </section>
+    </main>
+  
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2025 SmartLogi.AI — Умная логистика и бизнес-аналитика</p>
+      </div>
+    </footer>
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+          <button class="modal-close">&times;</button>
+          <h2>Оставьте заявку</h2>
+          <p>Наш специалист свяжется с вами в течение 24 часов.</p>
+          <form class="contact-form">
+            <input type="text" placeholder="Имя" required />
+            <input type="email" placeholder="Email" required />
+            <textarea placeholder="Комментарий"></textarea>
+            <button type="submit" class="btn">Отправить</button>
+          </form>
+        </div>
+      </div>
+      
+    <script src="js/script_second.js"></script>
+  </body>
+  </html>
+  
